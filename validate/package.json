@@ -1,0 +1,17 @@
+{
+  "name": "kemspotter-browsercheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks a kemspotter survey against what a real browser negotiates with the same hosts.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node browsercheck.js --survey ../survey.named.json --out ../validation.json",
+    "test": "node selftest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

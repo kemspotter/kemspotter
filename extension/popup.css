@@ -1,0 +1,85 @@
+/* kemspotter extension: the popup. The colours are the checker page's. */
+:root {
+  color-scheme: light;
+  --ground: #0e1a3a;
+  --paper: #f3eee2;
+  --sheet: #fbf8f1;
+  --mist: #a9b4d0;
+  --slate: #7f8db3;
+  --dusk: #46507a;
+  --gold: #ffd166;
+  --amber: #d28e05;
+  --good: #166f3f;
+  --bad: #b42318;
+  --line: rgba(14, 26, 58, 0.17);
+  --edge: rgba(14, 26, 58, 0.55);
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--sheet); }
+/* A browser shows a popup no taller than 600 pixels. Every state fits. */
+body { width: 25rem; margin: 0; background: var(--sheet); color: var(--ground); font-family: var(--text); font-size: 0.94rem; line-height: 1.5; }
+[hidden] { display: none !important; }
+p { margin: 0 0 0.6rem; }
+a { color: inherit; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ground); outline-offset: 2px; border-radius: 4px; }
+.top :focus-visible { outline-color: var(--gold); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; background: var(--ground); color: var(--paper); }
+.mark { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-weight: 700; }
+.mark-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--amber); }
+.quiet-button { padding: 0.25rem 0.65rem; border: 1px solid var(--slate); border-radius: 8px; background: transparent; color: var(--paper); font: inherit; font-size: 0.86rem; cursor: pointer; }
+
+.block { padding: 0.65rem 1rem; border-bottom: 1px solid var(--line); }
+h1, h2 { margin: 0 0 0.3rem; font-size: 1rem; line-height: 1.3; }
+.label { margin: 0; color: var(--dusk); font-size: 0.84rem; }
+.quiet { color: var(--dusk); font-size: 0.9rem; }
+.host { margin: 0 0 0.55rem; font-family: var(--mono); font-weight: 700; font-size: 1.02rem; overflow-wrap: anywhere; }
+
+button[type="submit"], #check { padding: 0.55rem 1rem; border: 0; border-radius: 10px; background: var(--gold); color: var(--ground); font: inherit; font-weight: 700; cursor: pointer; }
+#check { width: 100%; }
+button:disabled { opacity: 0.55; cursor: default; }
+/* With an answer on show the button steps back beside the site's name. */
+.done { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 0.7rem; }
+.done > * { grid-column: 1 / -1; }
+.done > .host { grid-column: 1; margin: 0; }
+.done > #check { grid-column: 2; width: auto; padding: 0.3rem 0.75rem; border: 1px solid var(--edge); background: transparent; font-size: 0.86rem; font-weight: 600; }
+label { display: block; margin-bottom: 0.3rem; color: var(--dusk); font-size: 0.86rem; }
+.row { display: flex; gap: 0.5rem; }
+input[type="text"] { flex: 1; min-width: 0; padding: 0.5rem 0.65rem; border: 1px solid var(--edge); border-radius: 10px; background: #fff; color: var(--ground); font-family: var(--mono); font-size: 0.88rem; }
+
+.progress { display: block; width: 100%; height: 6px; margin: 0.7rem 0 0; border: 0; border-radius: 999px; background: var(--line); appearance: none; -webkit-appearance: none; overflow: hidden; }
+.progress::-webkit-progress-bar { background: var(--line); }
+.progress::-webkit-progress-value { background: var(--amber); }
+.status { min-height: 1.3em; margin: 0.5rem 0 0; color: var(--dusk); font-size: 0.9rem; }
+.status.wrong { color: var(--ground); font-weight: 700; }
+.status:empty { display: none; }
+
+.verdict { display: flex; align-items: flex-start; gap: 0.8rem; }
+.grade { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; margin: 0; border-radius: 12px; background: var(--dusk); color: var(--sheet); font-family: var(--mono); font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.grade.good { background: var(--good); }
+.grade.bad { background: var(--bad); }
+.verdict p { margin: 0; }
+.facts { margin: 0.65rem 0 0.5rem; }
+.facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.6rem; padding: 0.25rem 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--dusk); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.more { margin: 0; }
+
+/* The switch for checking every site. It is a checkbox, drawn as a switch. */
+.switch { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.4rem; color: var(--ground); font-size: 0.94rem; font-weight: 700; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 2.6rem; height: 1.5rem; margin: 0; cursor: pointer; }
+.track { position: relative; flex: none; width: 2.6rem; height: 1.5rem; border-radius: 999px; background: var(--slate); transition: background 0.15s; }
+.track::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--sheet); transition: transform 0.15s; }
+.switch input:checked + .track { background: var(--good); }
+.switch input:checked + .track::after { transform: translateX(1.1rem); }
+.switch input:focus-visible + .track { outline: 3px solid var(--ground); outline-offset: 2px; }
+.auto .quiet { margin: 0; }
+
+.foot { padding: 0.55rem 1rem 0.65rem; color: var(--dusk); font-size: 0.84rem; }
+.foot p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

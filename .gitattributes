@@ -1,0 +1,7 @@
+# Keep source LF in the repo regardless of contributor platform.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gz  binary
+*.zip binary

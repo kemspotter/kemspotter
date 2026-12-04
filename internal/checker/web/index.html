@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0e1a3a">
+<title>{{title}} · kemspotter</title>
+<meta name="description" content="{{about}}">
+<meta name="author" content="Nitin Jaiswal">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kemspotter">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{about}}">
+<meta name="twitter:creator" content="@os_engineer">
+{{address}}
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="checker.css">
+</head>
+<body>
+<a class="skip" href="#host">Skip to the box</a>
+
+<aside class="notice dark" aria-label="This checker is open source">
+  <p>Found a wrong result or a fault? The source is open. <a href="https://github.com/kemspotter/kemspotter/issues" rel="noopener">Report it on GitHub</a>, or <a href="https://github.com/kemspotter/kemspotter" rel="noopener">read the code and send a fix</a>.</p>
+</aside>
+
+<header class="top dark">
+  <a class="mark" href="./"><span class="mark-dot" aria-hidden="true"></span>kemspotter</a>
+  <nav class="top-links" aria-label="The project">
+    <a href="https://github.com/kemspotter/kemspotter/tree/main/extension" rel="noopener">Chrome extension</a>
+    <a class="with-mark" href="https://github.com/kemspotter/kemspotter" rel="noopener"><svg class="gh-mark" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="ask dark">
+  <div class="inner hero">
+    <div class="hero-words">
+    <h1>Is this site ready for the post-quantum web?</h1>
+    <p class="lede">Traffic recorded today can be opened later by a quantum computer, unless the site and the browser agree on a key that such a machine cannot work out. Type a site's name to see whether it offers one.</p>
+    <form id="ask" action="/" method="get" novalidate>
+      <label for="host">A website's name</label>
+      <div class="row">
+        <input id="host" name="host" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" maxlength="300" required>
+        <button type="submit" id="go">Check</button>
+      </div>
+    </form>
+    <progress id="progress" class="progress" max="100" value="0" aria-label="The check is running" hidden></progress>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <noscript><p class="status">This page needs JavaScript to ask the server. The program does the same job without a browser.</p></noscript>
+    {{pinned}}
+    <ul class="chips">
+      <li>Free</li>
+      <li>No sign-up</li>
+      <li>Open source</li>
+    </ul>
+    </div>
+    <canvas id="locks" class="locks" width="290" height="170" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="waiting" class="waiting" hidden>
+  <div class="inner">
+    <div class="card wait">
+      <div class="wire" aria-hidden="true">
+        <span class="node"><svg class="icon" viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
+        <span class="link"></span>
+        <span class="node"><svg class="icon" viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01"/></svg></span>
+      </div>
+      <p class="wire-names"><span>This check</span><span class="far" id="waiting-host"></span></p>
+      <h2>What the check is doing</h2>
+      <ol class="doing">
+        <li>Finding every address behind the name</li>
+        <li>Offering each post-quantum key exchange in turn</li>
+        <li>Reading the certificates the site sends</li>
+        <li>Asking whether older TLS versions are still on</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="result" aria-labelledby="verdict" hidden>
+  <div class="inner">
+    <div class="card">
+      <div class="verdict">
+        <p class="grade" id="grade"></p>
+        <div>
+          <h2 id="verdict" tabindex="-1"></h2>
+          <p id="verdict-sub"></p>
+        </div>
+      </div>
+
+      <ul class="tiles">
+        <li class="tile" id="tile-kex"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l8.5-8.5M16.5 7l2.5 2.5M14 9.5l2 2"/></svg><span class="tile-name">Key exchange</span><strong id="tile-kex-says"></strong></li>
+        <li class="tile" id="tile-cert"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="12" rx="2"/><path d="M7.5 8h9M7.5 11.5h5"/><path d="M14 15.5v5l2-1.3 2 1.3v-5"/></svg><span class="tile-name">Certificates</span><strong id="tile-cert-says"></strong></li>
+        <li class="tile" id="tile-old"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="tile-name">Older TLS versions</span><strong id="tile-old-says"></strong></li>
+      </ul>
+
+      <div class="story" id="story">
+        <h3>If this site's traffic is recorded today</h3>
+        <ol>
+          <li><span class="step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle class="solid" cx="12" cy="12" r="3.2"/></svg></span><b>Today</b><span class="says">Someone copies the traffic as it passes.</span></li>
+          <li><span class="step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5.5 9v8.5a2 2 0 002 2h9a2 2 0 002-2V9M10 13h4"/></svg></span><b>For years</b><span class="says">The copy is kept, still locked.</span></li>
+          <li class="end"><span class="step"><svg class="icon shut" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><svg class="icon open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7.5a4 4 0 017.6-1.7"/></svg></span><b>A quantum computer arrives</b><span class="says" id="story-says"></span></li>
+        </ol>
+      </div>
+      <dl class="facts" id="facts"></dl>
+
+      <div class="ladder" id="ladder" hidden>
+        <h3>Every grade, and where this site is</h3>
+        <dl class="grades rungs" id="rungs"></dl>
+        <h3>What grade A takes</h3>
+        <p class="more-note" id="needs-says"></p>
+        <ul class="needs" id="needs"></ul>
+        <p class="more-note">Grade A does not mean the certificates are safe from a quantum computer. It means none of them uses an algorithm this check flags. The key exchange is what keeps recorded traffic closed, and A and B both have it.</p>
+      </div>
+
+      <div class="remedy" id="remedy" hidden>
+        <h3>How to fix it</h3>
+        <ol class="remedy-steps" id="remedy-steps"></ol>
+        <p class="remedy-guess" id="remedy-guess" hidden>The check is not sure what software this server runs. Its best reading comes first, and the others are under it.</p>
+        <div id="remedy-yours"></div>
+        <details id="remedy-others">
+          <summary>The same change on other servers</summary>
+          <div id="remedy-rest"></div>
+        </details>
+        <p class="remedy-help">An enterprise that needs help with this can ask for it. See <a href="#help">help for enterprises</a>, lower on this page.</p>
+        <div id="remedy-lines" hidden>
+          <div class="remedy-line" data-for="nginx">
+            <h4>nginx, built against OpenSSL 3.5 or newer</h4>
+            <pre class="need-tls13"><code>ssl_protocols TLSv1.2 TLSv1.3;</code></pre>
+            <pre><code>ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;</code></pre>
+          </div>
+          <div class="remedy-line" data-for="apache">
+            <h4>Apache httpd, built against OpenSSL 3.5 or newer</h4>
+            <pre class="need-tls13"><code>SSLProtocol -all +TLSv1.2 +TLSv1.3</code></pre>
+            <pre><code>SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1</code></pre>
+          </div>
+          <div class="remedy-line" data-for="haproxy">
+            <h4>HAProxy, built against OpenSSL 3.5 or newer</h4>
+            <p class="need-tls13">TLS 1.3 is on unless the configuration turns it off. Look for <code>no-tlsv13</code>, or an <code>ssl-max-ver</code> below <code>TLSv1.3</code>, and take it out.</p>
+            <pre><code>ssl-default-bind-curves X25519MLKEM768:X25519:secp256r1</code></pre>
+          </div>
+          <div class="remedy-line" data-for="default">
+            <h4>Anything on OpenSSL 3.5, Go 1.24 or Caddy 2.10, or newer</h4>
+            <p>The hybrid group is on by default. If the server still lacks it, look for a list of curves or groups pinned in the configuration years ago. That line is the usual reason. A Go program that sets <code>tls.Config.CurvePreferences</code> needs <code>tls.X25519MLKEM768</code> at the front of that list.</p>
+          </div>
+          <div class="remedy-line" data-for="edge">
+            <h4>Behind a CDN or a cloud load balancer</h4>
+            <p>The setting is in the provider's control panel, under the TLS policy for the site. Most CDNs have the hybrid group on for every customer. Many load balancers offer it only under a named policy that has to be selected, and a minimum TLS version below 1.3 on an old policy can hold everything back.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>What the scanner found</h3>
+      <ul class="findings" id="findings"></ul>
+
+      <h3>Everything the check saw</h3>
+      <details class="more" id="more-groups" open>
+        <summary>Key exchange groups</summary>
+        <p class="more-note" id="groups-note"></p>
+        <ul class="groups" id="groups"></ul>
+      </details>
+      <details class="more" id="more-protocol" open>
+        <summary>Protocol versions</summary>
+        <dl class="facts" id="protocol"></dl>
+        <p class="more-note">Each older version is offered on its own, the way an old browser offers it. The grade does not use these answers.</p>
+      </details>
+      <details class="more" id="more-chain" open>
+        <summary>Certificate chain</summary>
+        <ol class="chain" id="chain"></ol>
+        <p class="more-note">The certificates are read as the server sent them. This page does not check that a browser would trust them.</p>
+      </details>
+      <details class="more" id="more-who" open>
+        <summary>Who answers, and how the answer was reached</summary>
+        <dl class="facts" id="who"></dl>
+        <p class="more-note">The name says which service or software answered. It is no verdict on that company. Where a site lacks the hybrid exchange, the setting is in most cases the site owner's to change.</p>
+      </details>
+      <p class="share">
+        <button type="button" class="plain" id="copy">Copy a link to this result</button>
+        <a class="plain" id="share-x" href="./" target="_blank" rel="noopener noreferrer" hidden>Post on X</a>
+        <a class="plain" id="share-in" href="./" target="_blank" rel="noopener noreferrer" hidden>Post on LinkedIn</a>
+        <a id="json" href="api/check">See the answer as JSON</a>
+      </p>
+      <p class="when" id="when"></p>
+    </div>
+  </div>
+</section>
+
+<section class="stands dark" aria-labelledby="stands-title">
+  <div class="inner">
+    <h2 id="stands-title">Where the web stands</h2>
+    <p class="lede">A random sample of 1,000 sites from the top million was asked on 3 December 2026, and 804 answered.</p>
+    <ul class="figures">
+      <li><b>66.7%</b><svg class="bar" aria-hidden="true" focusable="false"><rect class="track" width="100%" height="100%" rx="4"/><rect class="fill" width="66.7%" height="100%" rx="4"/></svg><span>of the top million's sites that answer already offer the new key exchange. This is an estimate, somewhere between 61 and 72.</span></li>
+      <li><b>93.5%</b><svg class="bar" aria-hidden="true" focusable="false"><rect class="track" width="100%" height="100%" rx="4"/><rect class="fill" width="93.5%" height="100%" rx="4"/></svg><span>of the sites behind a CDN offer it. The CDN switched it on for them.</span></li>
+      <li><b>25.3%</b><svg class="bar" aria-hidden="true" focusable="false"><rect class="track" width="100%" height="100%" rx="4"/><rect class="fill" width="25.3%" height="100%" rx="4"/></svg><span>of the sites on servers their owners run offer it. Nobody changed the setting.</span></li>
+    </ul>
+    <p class="quiet">No site is named in the survey. <a href="https://github.com/kemspotter/kemspotter/blob/main/PQC-ADOPTION.md" rel="noopener">Read the method and the full results</a>.</p>
+  </div>
+</section>
+
+<section class="about">
+  <div class="inner prose">
+    <h2>What this checks</h2>
+    <p>The page asks the site the opening question of a TLS 1.3 connection, once for each of the new key exchange groups, and reads the reply. Then it sends the hello a browser sends, to see which group the site picks when it is offered the new kind beside the old. It follows the site's own redirects first, and it asks every address the name leads to.</p>
+    <p>It also reads the certificates the site sends, and asks whether the site still accepts the older versions of TLS. Those answers are listed under the result. They do not move the grade, which is about one thing: whether traffic recorded today can be opened later.</p>
+
+    <h2>What the grade means</h2>
+    <p>A grade on green means a browser gets the new key exchange from the site. A grade on red means it does not, or cannot count on it.</p>
+    <dl class="grades" id="grades">
+      <div><dt class="good">A</dt><dd>A hybrid key exchange, and nothing flagged in the certificate chain. Recorded traffic stays closed.</dd></div>
+      <div><dt class="good">B</dt><dd>A hybrid key exchange, with flagged algorithms in the chain. Recorded traffic stays closed.</dd></div>
+      <div><dt class="bad">C</dt><dd>TLS 1.3 without a hybrid exchange a visitor can count on. This is usually one configuration change away.</dd></div>
+      <div><dt class="bad">D</dt><dd>TLS 1.3 with no hybrid exchange in use, and a flagged curve among the classical groups on offer.</dd></div>
+      <div><dt class="bad">F</dt><dd>No TLS 1.3, so no hybrid exchange is possible until the protocol is upgraded.</dd></div>
+    </dl>
+
+    <h2>What happens to what you type</h2>
+    <p>The name you type is sent to this server, which connects to that site and reports what it saw. Nothing is written to disk, and no list of checked sites is kept. An answer stays in memory for ten minutes, so that a site is not asked twice in a row, and is then dropped. The address you connect from is held in memory for about a minute, to stop one visitor from flooding the checker.</p>
+    <p>This page loads nothing from any other site and sets no cookies.</p>
+
+    <h2>For your own servers</h2>
+    <p>This page reaches public websites on port 443. The program behind it is free. It checks servers inside a private network, on any port, several at a time, and it can stop a build when a server grades too low.</p>
+    <pre><code>kemspotter --fail-below B www.example.com api.example.com</code></pre>
+    <p><a class="button" href="https://github.com/kemspotter/kemspotter" rel="noopener">Get the program</a></p>
+
+    <h2 id="help">Help for enterprises</h2>
+    <p>If you are an enterprise that needs help fixing what this check finds, reach out to me. I am building an all-in-one AI-powered advanced technology suite, to help teams in their hour of need.</p>
+    <p><a class="button" href="https://linkedin.com/in/n10l" rel="noopener">Reach out on LinkedIn</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot dark">
+  <p>kemspotter {{version}}. Free to use under the MIT licence. Copyright 2026 <a href="https://linkedin.com/in/n10l" rel="noopener">Nitin Jaiswal</a>, also on <a href="https://x.com/os_engineer" rel="noopener">X</a>. <a href="https://github.com/kemspotter/kemspotter" rel="noopener">Source code</a>.</p>
+  <p>An AI model assisted in building this page and the scanner behind it.</p>
+</footer>
+
+<script src="checker.js"></script>
+</body>
+</html>

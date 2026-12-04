@@ -1,0 +1,30 @@
+{
+  "browser": "headless Chrome 158.0.8127.37",
+  "date": "2026-12-03",
+  "resolver": "dns.google",
+  "scripts": false,
+  "curated": {
+    "hosts": 244,
+    "answered": 243,
+    "agree": 243,
+    "differ": 0,
+    "differ_mixed": 0,
+    "onward_same_site": 5,
+    "onward_same_site_differs": 0,
+    "off_site": 2,
+    "off_site_gains": 0,
+    "off_site_loses": 0
+  },
+  "ranked": {
+    "hosts": 804,
+    "answered": 780,
+    "agree": 779,
+    "differ": 1,
+    "differ_mixed": 1,
+    "onward_same_site": 19,
+    "onward_same_site_differs": 0,
+    "off_site": 86,
+    "off_site_gains": 10,
+    "off_site_loses": 3
+  }
+}

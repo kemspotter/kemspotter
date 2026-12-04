@@ -1,0 +1,11 @@
+# The workflows pin each action to a commit. This keeps those pins current.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /validate
+    schedule:
+      interval: monthly

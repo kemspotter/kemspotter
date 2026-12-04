@@ -1,0 +1,48 @@
+# Pushing a tag such as v0.1.0 builds the program for every system it is
+# published for and attaches the archives, with their checksums, to a release
+# of that name. The README points at the latest release.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # Each action is pinned to the commit its release tag named when this
+      # file was written, so that a moved tag cannot change what builds the
+      # programs people download. Dependabot proposes the updates.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Check
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...
+
+      # The archives are dated by the tagged commit, so anyone who builds the
+      # same tag with the same Go version gets the same bytes and can compare
+      # them with SHA256SUMS. The tool refuses a tag that internal/version/version.go
+      # does not carry.
+      - name: Build the archives
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          go version
+          go run ./tools/release -version "${GITHUB_REF_NAME}"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "kemspotter ${GITHUB_REF_NAME#v}" \
+            --generate-notes --verify-tag

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kemspotter</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="top">
+  <span class="mark"><span class="mark-dot" aria-hidden="true"></span>kemspotter</span>
+  <button type="button" class="quiet-button" id="open-settings" aria-expanded="false" aria-controls="settings">Settings</button>
+</header>
+
+<main>
+  <section id="settings" class="block" hidden>
+    <h2>The checker to ask</h2>
+    <p class="quiet">This extension does not run the check itself. It asks a kemspotter checker about a site and shows the answer. Give the address of the checker to ask.</p>
+    <form id="address-form" novalidate>
+      <label for="address">Checker's address</label>
+      <div class="row">
+        <input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://checker.example/">
+        <button type="submit" id="save">Save</button>
+      </div>
+    </form>
+    <p class="status" id="address-says" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="site" class="block">
+    <p class="label">The site in this tab</p>
+    <p class="host" id="host"></p>
+    <p class="quiet" id="cannot" hidden>This page is not a public website on https, so there is nothing to check.</p>
+    <button type="button" id="check">Check this site</button>
+    <progress id="progress" class="progress" aria-label="The check is running" hidden></progress>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="result" class="block" aria-labelledby="verdict" hidden>
+    <div class="verdict">
+      <p class="grade" id="grade"></p>
+      <div>
+        <h1 id="verdict"></h1>
+        <p class="quiet" id="verdict-sub"></p>
+      </div>
+    </div>
+    <dl class="facts" id="facts"></dl>
+    <p class="more"><a id="full" href="#" target="_blank" rel="noopener">See the full result, and what an A takes</a></p>
+  </section>
+
+  <section class="block auto">
+    <label class="switch" for="auto">
+      <input type="checkbox" id="auto" role="switch">
+      <span class="track" aria-hidden="true"></span>
+      <span class="switch-name">Check every site I visit</span>
+    </label>
+    <p class="quiet" id="auto-says"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Only a site's name is ever sent. <a href="https://github.com/kemspotter/kemspotter" target="_blank" rel="noopener">Source code</a>.</p>
+</footer>
+
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
